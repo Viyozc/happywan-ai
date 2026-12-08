@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Image To Video ｜ Create with Seevio</title>
+<link rel="icon" href="../assets/logo.png"/>
+<link rel="stylesheet" href="../style.css"/>
+<link rel="stylesheet" href="../tiktok-red.css"/>
+</head>
+<body>
+
+<div class="promo-banner" id="promoBanner">
+  <span class="promo-spark">🎉</span>
+  <span class="promo-text"><strong>50% OFF annual plans.</strong> Pay less for the same creative power.</span>
+  <span class="promo-timer"><span id="cdH">29</span><i>:</i><span id="cdM">47</span><i>:</i><span id="cdS">593</span></span>
+  <button class="promo-claim" onclick="scrollToEditor()">Claim 50% Off <span class="arrow">→</span></button>
+  <button class="promo-close" id="promoClose" aria-label="Close">✕</button>
+</div>
+
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" width="18" height="18"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#3b82f6"/></linearGradient></defs><path fill="url(#lg)" d="M12 2c1.2 4.6 3.4 6.8 8 8-4.6 1.2-6.8 3.4-8 8-1.2-4.6-3.4-6.8-8-8 4.6-1.2 6.8-3.4 8-8z"/></svg></span>
+      <span class="brand-name">Seedance 2</span>
+    </a>
+    <nav class="main-nav">
+      <div class="nav-item has-menu" data-menu="video">
+        <button class="nav-link">AI Video <svg class="chev" viewBox="0 0 16 16" width="12"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+        <div class="nav-menu">
+          <div class="nav-menu-group"><div class="nav-menu-label">VIDEO</div>
+            <a href="/reference-to-video/">Reference To Video</a><a href="/image-to-video/">Image To Video</a><a href="/text-to-video/">Text To Video</a><a href="/video-editor/">Video Editor</a><a href="/video-extend/">Video Extend</a><a href="/video-upscaler/">Video Upscaler</a>
+          </div>
+        </div>
+      </div>
+      <div class="nav-item has-menu" data-menu="image">
+        <button class="nav-link">AI Image <svg class="chev" viewBox="0 0 16 16" width="12"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+        <div class="nav-menu">
+          <div class="nav-menu-group"><div class="nav-menu-label">IMAGE</div>
+            <a href="/image-editor/">Image Editor</a><a href="/text-to-image/">Text To Image</a><a href="/background-remover/">Background Remover</a><a href="/image-upscaler/">Image Upscaler</a>
+          </div>
+        </div>
+      </div>
+      <div class="nav-item has-menu" data-menu="tools">
+        <button class="nav-link">AI Tools <svg class="chev" viewBox="0 0 16 16" width="12"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+        <div class="nav-menu">
+          <div class="nav-menu-group"><div class="nav-menu-label">TOOLS</div>
+            <a href="/video-editor/">AI Music Generator</a><a href="/api/">API</a><a href="/ai-models/">AI Models</a><a href="/guide/">Guide</a>
+          </div>
+        </div>
+      </div>
+      <a class="nav-link" href="/ai-music/">AI Music</a>
+      <a class="nav-link" href="/guide/">Guide</a>
+      <a class="nav-link" href="/api/">API</a>
+      <a class="nav-link" href="/pricing/">Pricing</a>
+      <a class="nav-link" href="/affiliate/">Affiliate</a></nav>
+    <div class="header-actions">
+      <div class="nav-item has-menu lang-menu">
+        <button class="nav-link boxed"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg> English <svg class="chev" viewBox="0 0 16 16" width="12"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+        <div class="nav-menu"><div class="nav-menu-group"><a href="#">English</a><a href="#">中文</a><a href="#">日本語</a><a href="#">Español</a></div></div>
+      </div>
+      <button class="icon-btn" id="themeToggle" aria-label="Toggle theme">
+        <svg class="ico-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="ico-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4l1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button class="btn-primary btn-signin" onclick="fakeAuth()">Sign In</button>
+    </div>
+  </div>
+</header>
+
+<aside class="sidebar">
+
+  <div class="side-group"><div class="side-label">VIDEO</div>
+    <a class="side-link " href="/reference-to-video/"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M16 9l5-3v12l-5-3"/></svg>Reference To Video</a>
+    <a class="side-link active" href="/image-to-video/"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M16 9l5-3v12l-5-3"/></svg>Image To Video</a>
+    <a class="side-link " href="/text-to-video/"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M16 9l5-3v12l-5-3"/></svg>Text To Video</a>
+    <a class="side-link " href="/video-editor/"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M16 9l5-3v12l-5-3"/></svg>Video Editor</a>
+    <a class="side-link " href="/video-extend/"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M16 9l5-3v12l-5-3"/></svg>Video Extend</a>
+    <a class="side-link " href="/video-upscaler/"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M16 9l5-3v12l-5-3"/></svg>Video Upscaler</a>
+  </div>
+  <div class="side-group"><div class="side-label">IMAGE</div>
+    <a class="side-link " href="/image-editor/"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5L12 3z"/></svg>Image Editor</a>
+    <a class="side-link " href="/text-to-image/"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5L12 3z"/></svg>Text To Image</a>
+    <a class="side-link " href="/background-remover/"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5L12 3z"/></svg>Background Remover</a>
+    <a class="side-link " href="/image-upscaler/"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5L12 3z"/></svg>Image Upscaler</a>
+  </div>
+  <div class="side-group"><div class="side-label">MUSIC</div>
+    <a class="side-link " href="/ai-music/"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="7" cy="17" r="3"/><circle cx="17" cy="15" r="3"/><path d="M10 17V6l10-2v11"/></svg>AI Music Generator</a>
+  </div>
+</aside>
+
+<main class="page">
+  <section class="hero">
+    <h1 id="heroTitle"></h1>
+    <p class="hero-sub" id="heroSub"></p>
+  </section>
+
+  <section class="workspace" id="editor">
+    <div class="ws-controls" id="wsControls"></div>
+    <div class="ws-preview" id="previewPanel">
+      <div class="empty-state" id="emptyState">
+        <div class="empty-ico"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3a9 9 0 0 0 0 18c1.5 0 2-.8 2-1.8 0-.9-.6-1.4-.6-2.2 0-1 .8-1.8 2-1.8H17a4 4 0 0 0 4-4c0-4.6-4-8.2-9-8.2z"/><circle cx="8.5" cy="10.5" r="1.2" fill="currentColor"/><circle cx="12" cy="7.5" r="1.2" fill="currentColor"/><circle cx="15.8" cy="10" r="1.2" fill="currentColor"/></svg></div>
+        <h3>Ready to Create</h3>
+        <p id="emptyHint">Add your input and describe the result</p>
+      </div>
+      <div class="gen-state" id="genState" hidden>
+        <div class="spinner"></div>
+        <p>Generating your result…</p>
+      </div>
+      <div class="result-state" id="resultState" hidden>
+        <div class="result-canvas" id="resultCanvas"></div>
+        <div class="result-actions">
+          <button class="btn-primary" id="downloadBtn"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4v12m0 0l-4-4m4 4l4-4M5 20h14"/></svg> Download <span id="dlFmt">File</span></button>
+          <button class="btn-ghost" id="againBtn">Regenerate</button>
+        </div>
+        <p class="result-note">Placeholder result — connect a generation backend to produce real outputs.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>What is <span class="grad-blue" id="whatName"></span>?</h2>
+    <p class="section-sub" id="whatText"></p>
+  </section>
+
+  <section class="section">
+    <h2>Key Features of <span class="grad-blue">Image To Video</span></h2>
+    <p class="section-sub">Explore movement, camera direction, and new possibilities for a still image.</p>
+    <div id="featWrap"></div>
+  </section>
+
+  <section class="section">
+    <h2>How to use <span class="grad-blue">Image To Video</span></h2>
+    <p class="section-sub">Start with an image, describe the motion, and generate your video.</p>
+    <div class="steps" id="stepWrap"></div>
+    <div class="center-cta"><button class="btn-gradient" onclick="scrollToEditor()">Create a video</button></div>
+  </section>
+
+  <section class="section">
+    <h2>Use Cases</h2>
+    <p class="section-sub">Turn product photos, artwork, portraits, and storyboard frames into video content for real projects.</p>
+    <div class="uc-grid" id="ucGrid"></div>
+  </section>
+
+  <section class="section">
+    <h2>Frequently asked questions</h2>
+    <p class="section-sub">Find answers about inputs, available controls, and the generation workflow.</p>
+    <div class="faq-list" id="faqList"></div>
+  </section>
+
+  <section class="cta-panel">
+    <div class="cta-spark"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#93c5fd" stroke-width="1.5"><path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5L12 3z"/><path d="M19 14l.7 2.1L22 17l-2.3.9L19 20l-.7-2.1L16 17l2.3-.9L19 14z"/></svg></div>
+    <h2 id="ctaTitle"></h2>
+    <p id="ctaSub"></p>
+    <button class="btn-primary btn-cta" onclick="scrollToEditor()">Create a video <span class="arrow">↗</span></button>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="/"><span class="brand-mark"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="url(#lg)" d="M12 2c1.2 4.6 3.4 6.8 8 8-4.6 1.2-6.8 3.4-8 8-1.2-4.6-3.4-6.8-8-8 4.6-1.2 6.8-3.4 8-8z"/></svg></span><span class="brand-name">Seedance 2</span></a>
+      <p>Create stunning AI videos with Seedance 2.5 and Seedance 2.0. Transform images and text into cinematic videos with advanced motion synthesis and professional quality.</p>
+    </div>
+    <div class="footer-col"><h4>AI Video Model</h4><div class="footer-links" id="fl-video"></div></div>
+    <div class="footer-col"><h4>AI Image Model</h4><div class="footer-links" id="fl-image"></div></div>
+    <div class="footer-col"><h4>AI Tools</h4><div class="footer-links" id="fl-tools"></div></div>
+    <div class="footer-col"><h4>Features</h4><div class="footer-links" id="fl-features"></div></div>
+    <div class="footer-col"><h4>Legal</h4><div class="footer-links" id="fl-legal"></div></div>
+  </div>
+  <div class="footer-bottom">Seevio.ai is an independent AI community and is not affiliated with the model providers.</div>
+</footer>
+
+<button class="feedback-btn" onclick="fakeAuth()">Feedback</button>
+<div class="toast" id="toast"></div>
+
+<script>window.PAGE = {"heroTitle":"Image To Video","heroSub":"Turn a still image into motion. Upload a photo and describe how the subject and camera should move.","whatTitle":"Image To Video","whatText":"Image-to-video uses a still image as the visual starting point for a generated clip. Describe how the subject and camera should move, then choose the output settings available for your model.","features":[{"title":"Start with an image you love","text":"Upload a portrait, product photo or illustration. Its composition gives the model a starting point while your prompt describes the action."},{"title":"Describe the movement you imagine","text":"Ask for a gentle push-in, an orbit or a wider reveal. Clear, focused movement instructions help you explore a shot without a physical camera setup."},{"title":"Guide the transition between frames","text":"Models that support an end frame let you provide a destination for the shot. Use the available frame controls to shape how your scene develops."}],"steps":[{"title":"Upload an image","text":"Select a model and add the image you want to animate."},{"title":"Describe the motion","text":"Write the subject action and camera movement. Add an end frame if supported."},{"title":"Create your clip","text":"Choose available output settings, check credits and preview your generated video."}],"useCases":[{"icon":"cart","title":"E-Commerce Product Videos","text":"Give an existing product photo a role beyond the listing gallery. Describe a slow reveal, a close look at a detail, or a seasonal setting and preview the clip before production."},{"icon":"ad","title":"Social Media Campaigns","text":"Adapt a single hero image into short, scroll-stopping motion. Explore a push-in or orbit to give your post a sense of life without a shoot."},{"icon":"user","title":"Portrait-Based Storytelling","text":"Use a portrait as the starting point for a character moment. Describe the expression, gesture, and camera direction to explore an introduction for a fictional character."},{"icon":"film","title":"Animated Storyboard Previews","text":"Take a storyboard frame beyond a static panel before a shoot or animation. Preview how a scene might move so you can plan coverage and pacing."},{"icon":"pen","title":"Illustration In Motion","text":"Bring an illustration to life with subtle motion. Describe how elements should drift or breathe to test a direction for a longer piece."},{"icon":"layers","title":"Concept To Motion Tests","text":"Validate a visual concept as moving footage early. Compare a few motion prompts to decide which treatment fits the final project."}],"faqs":[{"q":"Do I need a prompt?","a":"Prompt requirements vary by model. Describing the motion gives you more direction over the result."},{"q":"Can I set a final frame?","a":"Yes, on models that support first and last frame inputs. The generator displays this option when available."},{"q":"Will every detail stay unchanged?","a":"Generated motion can alter fine details. Preview faces, text and logos carefully before using an output."},{"q":"How many credits will it use?","a":"The generator displays the required credits before you submit. The cost depends on the selected settings and service."}],"ctaTitle":"Make your image move.","ctaSub":"Start with a photo. Describe the motion. Generate the clip.","output":"video","workspace":{"upload":{"kind":"image","label":"Image","max":1,"accept":"image/jpeg,image/png,image/webp","hint":"jpeg, png, webp"},"prompt":{"placeholder":"Describe what you want to create with your image...","maxlength":2000},"fields":[{"type":"resolution","options":["480p","720p","1080p"]},{"type":"aspect","options":["Auto","16:9","9:16","1:1"]},{"type":"duration","options":["5s","10s"]},{"type":"motion","options":[["cinematic","Cinematic"],["smooth","Smooth"]]},{"type":"output","options":["MP4","MOV"]}]}};</script>
+<script src="../common-tools.js"></script>
+<script src="../tool.js"></script>
+</body>
+</html>

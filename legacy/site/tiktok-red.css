@@ -1,0 +1,181 @@
+/* ══════════════════════════════════════════════════════════════
+   TikTok Red theme — additive overlay for Seevio clone
+   Load AFTER style.css. To revert: remove the <link> from each page
+   (or delete this file). style.css itself is untouched.
+
+   Palette: TikTok Red #FE2C55 / Magenta #FF0050 / Cyan #25F4EE / Black
+   ══════════════════════════════════════════════════════════════ */
+
+:root {
+  --tk-red: #fe2c55;
+  --tk-red-hover: #ff4d70;
+  --tk-magenta: #ff0050;
+  --tk-cyan: #25f4ee;
+  --tk-ink: #ff8fa6;          /* accent text on dark surfaces */
+  --tk-bright: #ff5c7a;       /* accent icons */
+  --tk-deep: #4a0716;
+  --tk-rgb: 254, 44, 85;      /* use as rgba(var(--tk-rgb), .12) */
+  --tk-cyan-rgb: 37, 244, 238;
+
+  /* core variable overrides */
+  --primary: #fe2c55;
+  --primary-hover: #ff4d70;
+  --primary-text: #ffffff;
+  --side-active-bg: rgba(254, 44, 85, 0.16);
+  --dz-bg: rgba(254, 44, 85, 0.04);
+  --banner-grad: linear-gradient(90deg, #fe2c55 0%, #ff0050 55%, #25f4ee 165%);
+  --grad-text: linear-gradient(90deg, #ff5c7a, #fe2c55 55%, #25f4ee);
+  --grad-btn: linear-gradient(90deg, #fe2c55, #ff0050);
+}
+[data-theme="light"] {
+  --tk-ink: #d81143;
+  --tk-bright: #e0113f;
+  --side-active-bg: rgba(254, 44, 85, 0.10);
+  --dz-bg: rgba(254, 44, 85, 0.03);
+}
+
+/* ── promo / header ─────────────────────────────────────────── */
+.promo-text strong { color: #fff; }
+
+/* ── sidebar + model badges ─────────────────────────────────── */
+.side-link.active { color: var(--tk-ink); }
+.badge.credit {
+  color: var(--tk-ink);
+  border-color: rgba(var(--tk-rgb), 0.45);
+  background: rgba(var(--tk-rgb), 0.12);
+}
+.badge.mo {
+  color: var(--tk-cyan);
+  border-color: rgba(var(--tk-cyan-rgb), 0.45);
+  background: rgba(var(--tk-cyan-rgb), 0.10);
+}
+.badge.new {
+  color: var(--tk-ink);
+  border-color: rgba(var(--tk-rgb), 0.45);
+  background: rgba(var(--tk-rgb), 0.12);
+}
+.badge.audio {
+  color: var(--tk-cyan);
+  border-color: rgba(var(--tk-cyan-rgb), 0.45);
+  background: rgba(var(--tk-cyan-rgb), 0.10);
+}
+
+/* ── workspace controls ─────────────────────────────────────── */
+.dropzone:hover, .dropzone.dragover, .dropzone:focus-visible {
+  background: rgba(var(--tk-rgb), 0.09);
+}
+.dz-icon { color: var(--tk-ink); }
+.thumb-audio { color: var(--tk-cyan); }
+.ar-card.active { background: rgba(var(--tk-rgb), 0.09); }
+.ar-card.active .ar-label { color: var(--tk-ink); }
+.ar-card.active .ar-shape i { background: var(--tk-bright); }
+.ar-spark { color: var(--tk-bright); }
+.empty-ico { background: rgba(var(--tk-rgb), 0.13); color: var(--tk-bright); }
+.result-canvas {
+  background: linear-gradient(135deg, #4a0716 0%, #2a0812 45%, #0d2530 100%);
+}
+.uc-icon { color: var(--tk-ink); }
+.faq-q .faq-x { color: var(--tk-bright); }
+.btn-gradient:hover { box-shadow: 0 8px 24px rgba(254, 44, 85, 0.38); }
+.step-arrow path { stroke: var(--tk-red); }
+
+/* ── CTA panel / feedback ───────────────────────────────────── */
+.cta-panel {
+  background:
+    radial-gradient(ellipse 60% 80% at 20% 100%, rgba(254, 44, 85, 0.40), transparent 60%),
+    radial-gradient(ellipse 55% 70% at 85% 90%, rgba(37, 244, 238, 0.16), transparent 60%),
+    linear-gradient(180deg, #2a0812 0%, #12060d 100%);
+  border: 1px solid rgba(var(--tk-rgb), 0.45);
+}
+.cta-panel p { color: #ffc4d0; }
+.feedback-btn { background: var(--tk-red); }
+
+/* ── homepage hero ──────────────────────────────────────────── */
+.announce-pill {
+  background: rgba(var(--tk-rgb), 0.13);
+  border-color: rgba(var(--tk-rgb), 0.45);
+  color: var(--tk-ink);
+}
+.pill {
+  color: var(--tk-ink);
+  background: rgba(var(--tk-rgb), 0.10);
+  border-color: rgba(var(--tk-rgb), 0.38);
+}
+.pill:hover { background: rgba(var(--tk-rgb), 0.22); }
+.hero-sub .inline-link { color: var(--tk-bright); }
+.dz-badge {
+  color: var(--tk-ink);
+  border-color: rgba(var(--tk-rgb), 0.42);
+  background: rgba(var(--tk-rgb), 0.09);
+}
+.thumb-kind { color: var(--tk-ink); }
+.thumb.video { border-color: rgba(var(--tk-rgb), 0.45); }
+.thumb.audio { border-color: rgba(var(--tk-cyan-rgb), 0.45); }
+.hint-box {
+  background: rgba(var(--tk-rgb), 0.08);
+  border-color: rgba(var(--tk-rgb), 0.32);
+}
+.hb-head, .hint-box b { color: var(--tk-ink); }
+.slider::-webkit-slider-thumb { border-color: #ffd2dc; }
+
+/* ── homepage carousel (preview art) ────────────────────────── */
+.vp-1 {
+  background: radial-gradient(ellipse 70% 60% at 30% 30%, rgba(254,44,85,0.40), transparent),
+              radial-gradient(ellipse 60% 60% at 80% 80%, rgba(37,244,238,0.18), transparent),
+              linear-gradient(135deg, #26060f, #160a1a);
+}
+.vp-2 {
+  background: radial-gradient(ellipse 70% 60% at 70% 25%, rgba(37,244,238,0.30), transparent),
+              radial-gradient(ellipse 60% 60% at 20% 85%, rgba(254,44,85,0.30), transparent),
+              linear-gradient(160deg, #061a1e, #1a0812);
+}
+.vp-3 {
+  background: radial-gradient(ellipse 70% 60% at 25% 70%, rgba(255,0,80,0.32), transparent),
+              radial-gradient(ellipse 60% 60% at 80% 20%, rgba(37,244,238,0.20), transparent),
+              linear-gradient(120deg, #1f0712, #0b1a1e);
+}
+.vp-title b { background: linear-gradient(90deg, #ff5c7a, #fe2c55, #25f4ee); }
+.vp-dots i.on { background: var(--tk-red); }
+.cg-prompt code { background: rgba(var(--tk-rgb), 0.17); color: var(--tk-ink); }
+
+/* ── homepage bands ─────────────────────────────────────────── */
+.grad-title { background: linear-gradient(90deg, #ff5c7a, #fe2c55, #25f4ee); }
+.features-band {
+  background:
+    radial-gradient(ellipse 50% 40% at 15% 20%, rgba(254, 44, 85, 0.30), transparent),
+    radial-gradient(ellipse 45% 40% at 85% 80%, rgba(37, 244, 238, 0.14), transparent),
+    linear-gradient(180deg, var(--bg), #25070f 50%, var(--bg));
+}
+.kicker-pill {
+  color: var(--tk-cyan);
+  background: rgba(var(--tk-cyan-rgb), 0.10);
+  border-color: rgba(var(--tk-cyan-rgb), 0.38);
+}
+.grad-title-purple { background: linear-gradient(90deg, #ff5c7a, #fe2c55 55%, #25f4ee); }
+
+/* ── pricing ────────────────────────────────────────────────── */
+.offer-banner {
+  background:
+    radial-gradient(ellipse 60% 90% at 85% 50%, rgba(37, 244, 238, 0.32), transparent),
+    radial-gradient(ellipse 50% 90% at 55% 50%, rgba(255, 0, 80, 0.55), transparent),
+    linear-gradient(100deg, #2a0812 0%, #fe2c55 55%, #ff0050 100%);
+}
+.plan-card.popular { box-shadow: 0 0 0 1px var(--primary), 0 12px 40px rgba(var(--tk-rgb), 0.22); }
+.plan-btn { background: linear-gradient(90deg, #fe2c55, #ff0050); }
+.plan-btn.hot { background: linear-gradient(90deg, #ff0050, #ff7a3d); }
+
+/* ── final CTA ──────────────────────────────────────────────── */
+.final-cta {
+  background:
+    radial-gradient(ellipse 60% 70% at 15% 15%, rgba(255, 0, 80, 0.55), transparent),
+    radial-gradient(ellipse 60% 70% at 85% 85%, rgba(37, 244, 238, 0.26), transparent),
+    linear-gradient(135deg, #fe2c55, #c30039 55%, #4a0716);
+}
+.fc-btn { color: var(--tk-red); }
+
+/* ── inline SVG accents (hard-coded colors in markup) ────────── */
+.brand-mark svg stop:nth-child(1) { stop-color: var(--tk-cyan); }
+.brand-mark svg stop:nth-child(2) { stop-color: var(--tk-red); }
+.dz-icons svg { stroke: var(--tk-bright); }
+.cta-spark svg { stroke: var(--tk-ink); }
+.fc-icon svg { stroke: var(--tk-red); }
